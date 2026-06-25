@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Voyages Modèles</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f5f3;--bg3:#ebebea;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#a0a0a0;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --radius:8px;--radius-lg:12px;
+  --green:#0f6e56;--green-bg:#E1F5EE;
+  --red:#A32D2D;--red-bg:#FCEBEB;
+  --blue:#185FA5;--blue-bg:#E6F1FB;
+  --purple:#534AB7;--purple-bg:#EEEDFE;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1e1e1e;--bg2:#2a2a2a;--bg3:#333;
+    --text:#e8e8e8;--text2:#a0a0a0;--text3:#666;
+    --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);
+    --green:#9FE1CB;--green-bg:#085041;
+    --red:#F09595;--red-bg:#501313;
+    --blue:#85B7EB;--blue-bg:#042C53;
+    --purple:#AFA9EC;--purple-bg:#26215C;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);background:var(--bg3);min-height:100vh;font-size:14px;line-height:1.5}
+.app{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.btn{background:none;border:0.5px solid var(--border2);border-radius:var(--radius);padding:7px 14px;font-size:13px;cursor:pointer;color:var(--text);display:inline-flex;align-items:center;gap:6px;transition:background .15s;font-family:inherit}
+.btn:hover{background:var(--bg2)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-primary:hover{opacity:.85}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-danger{color:var(--red);border-color:var(--red)}
+.btn-danger:hover{background:var(--red-bg)}
+.btn-purple{color:var(--purple);border-color:var(--purple)}
+.btn-purple:hover{background:var(--purple-bg)}
+.btn-blue{color:var(--blue);border-color:var(--blue)}
+.btn-blue:hover{background:var(--blue-bg)}
+.btn-green{color:var(--green);border-color:var(--green)}
+.btn-green:hover{background:var(--green-bg)}
+.btn-icon{padding:6px;border-radius:var(--radius);background:none;border:none;cursor:pointer;color:var(--text2);display:inline-flex;align-items:center;font-size:16px;transition:background .15s}
+.btn-icon:hover{background:var(--bg2);color:var(--text)}
+.btn-group{display:flex;gap:6px;flex-wrap:wrap}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card-title{font-size:14px;font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:var(--radius);font-weight:500}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-coral{background:#FAECE7;color:#712B13}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+input[type=text],input[type=number],textarea,select{width:100%;padding:8px 10px;font-size:13px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:inherit;transition:border-color .15s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--text3)}
+textarea{resize:vertical}
+label.fl{font-size:11px;color:var(--text2);display:block;margin-bottom:3px}
+.filters{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.filter-chip{padding:5px 12px;border-radius:20px;border:0.5px solid var(--border2);font-size:12px;cursor:pointer;background:none;color:var(--text2);transition:all .15s;font-family:inherit}
+.filter-chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.trip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:1rem}
+.trip-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem;transition:border-color .15s}
+.trip-card:hover{border-color:var(--border2)}
+.trip-card-dest{font-size:15px;font-weight:500;margin:6px 0 4px}
+.trip-card-meta{font-size:12px;color:var(--text2);margin-bottom:10px}
+.trip-card-actions{display:flex;gap:4px;border-top:0.5px solid var(--border);padding-top:8px;margin-top:8px;flex-wrap:wrap}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text2)}
+.empty-state i{font-size:40px;margin-bottom:12px;display:block}
+.tab-bar{display:flex;gap:2px;border-bottom:0.5px solid var(--border);margin-bottom:0;overflow-x:auto;background:var(--bg2);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:0 .75rem}
+.tab{padding:10px 12px;font-size:13px;color:var(--text2);cursor:pointer;border:none;background:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--text);font-weight:500}
+.tab-content{background:var(--bg);border:0.5px solid var(--border);border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);padding:1.25rem}
+.section{display:none}.section.active{display:block}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.25rem}
+.metric{background:var(--bg2);border-radius:var(--radius);padding:12px}
+.metric-label{font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.metric-value{font-size:22px;font-weight:500}
+.day-block{border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;overflow:hidden}
+.day-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg2);cursor:pointer;user-select:none}
+.day-num{width:30px;height:30px;border-radius:50%;background:var(--bg);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.day-body{padding:12px 14px;border-top:0.5px solid var(--border)}
+.sub-block{border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-top:8px}
+.sub-title{font-size:12px;font-weight:500;color:var(--text2);display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.add-row{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:0.5px dashed var(--border2);border-radius:var(--radius);font-size:12px;color:var(--text2);cursor:pointer;margin-top:8px;transition:background .15s}
+.add-row:hover{background:var(--bg2)}
+.price-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border)}
+.price-row:last-child{border-bottom:none}
+.info-block{border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:6px;overflow:hidden}
+.info-head{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--bg2);cursor:pointer;user-select:none}
+.info-body{padding:10px 12px;border-top:0.5px solid var(--border);display:none}
+.info-body.open{display:block}
+.doc-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:6px}
+.vt-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.vt-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:12px}
+.notif{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:var(--radius);font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999}
+.notif.show{opacity:1}
+.view-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-2 .full{grid-column:1/-1}
+@media(max-width:500px){.grid-2{grid-template-columns:1fr}}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg);border-radius:var(--radius-lg);padding:1.5rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{font-size:16px;font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem;border-top:0.5px solid var(--border);padding-top:1rem}
+
+/* PRINT STYLES */
+@media print{
+  body{background:white;color:black;font-size:12px}
+  .no-print{display:none!important}
+  .app{max-width:100%;padding:0}
+  #view-library,#view-new,#view-trip .view-header,#view-trip .tab-bar,#view-trip .tab-content{display:block!important}
+  .tab-content{border:none;padding:0}
+  .section{display:block!important}
+  .print-section{page-break-before:always}
+  .print-section:first-child{page-break-before:avoid}
+  .print-title{font-size:20px;font-weight:bold;margin-bottom:4px}
+  .print-meta{font-size:12px;color:#666;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #ddd}
+  .day-body{display:block!important}
+  .info-body{display:block!important}
+  input,textarea,select{border:none!important;background:transparent!important;padding:0!important;font-size:12px}
+  .add-row,.btn,.btn-icon,.btn-group,.filters,.modal-overlay{display:none!important}
+  .card{border:1px solid #ddd;margin-bottom:8px;break-inside:avoid}
+  .day-block{border:1px solid #ddd;break-inside:avoid;margin-bottom:8px}
+  .metric{background:#f5f5f5;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== LIBRARY ===== -->
+<div id="view-library">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px">
+    <div>
+      <h1><i class="ti ti-map-2"></i> Mes voyages modèles</h1>
+      <div style="font-size:13px;color:var(--text2);margin-top:2px" id="lib-count">0 itinéraire</div>
+    </div>
+    <div class="btn-group">
+      <button class="btn" onclick="exportData()"><i class="ti ti-download"></i> Sauvegarder</button>
+      <label class="btn" style="cursor:pointer"><i class="ti ti-upload"></i> Charger<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+      <button class="btn btn-primary" onclick="showNew()"><i class="ti ti-plus"></i> Nouveau voyage</button>
+    </div>
+  </div>
+  <div class="filters">
+    <span style="font-size:12px;color:var(--text2)">Filtrer :</span>
+    <button class="filter-chip active" onclick="setFilter('all',this)">Tous</button>
+    <button class="filter-chip" onclick="setFilter('court',this)">Court (1–4 j)</button>
+    <button class="filter-chip" onclick="setFilter('moyen',this)">Moyen (5–10 j)</button>
+    <button class="filter-chip" onclick="setFilter('long',this)">Long (11+ j)</button>
+  </div>
+  <div class="trip-grid" id="trip-grid"></div>
+  <div class="empty-state" id="empty-state" style="display:none">
+    <i class="ti ti-map-off"></i>
+    <div style="font-size:15px;font-weight:500;margin-bottom:6px">Aucun voyage pour l'instant</div>
+    <div>Crée ton premier itinéraire modèle !</div>
+  </div>
+</div>
+
+<!-- ===== NEW TRIP ===== -->
+<div id="view-new" style="display:none">
+  <div class="view-header">
+    <button class="btn-icon" onclick="showLibrary()"><i class="ti ti-arrow-left"></i></button>
+    <h1 style="font-size:18px">Nouveau voyage</h1>
+  </div>
+  <div class="card">
+    <div class="grid-2">
+      <div class="full"><label class="fl">Destination principale *</label><input type="text" id="new-dest" placeholder="Ex : Islande, Japon, Réunion…"></div>
+      <div><label class="fl">Durée (jours)</label><input type="number" id="new-days" placeholder="Ex : 10" min="1"></div>
+      <div><label class="fl">Type de voyage</label>
+        <select id="new-type"><option value="">Choisir…</option><option>Aventure / Nature</option><option>Culture / Villes</option><option>Plage / Détente</option><option>Road trip</option><option>Gastronomie</option><option>Famille</option><option>Safari</option><option>Trekking</option></select>
+      </div>
+      <div class="full"><label class="fl">Résumé court</label><textarea id="new-summary" rows="3" placeholder="Décris ce modèle en quelques mots…"></textarea></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:1rem">
+      <button class="btn" onclick="showLibrary()">Annuler</button>
+      <button class="btn btn-primary" onclick="createTrip()"><i class="ti ti-check"></i> Créer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRIP DETAIL ===== -->
+<div id="view-trip" style="display:none">
+  <div class="view-header no-print">
+    <button class="btn-icon" onclick="showLibrary()"><i class="ti ti-arrow-left"></i></button>
+    <div style="flex:1">
+      <div style="font-size:17px;font-weight:500" id="trip-title"></div>
+      <div style="font-size:12px;color:var(--text2)" id="trip-meta"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-green" onclick="printTrip()"><i class="ti ti-printer"></i> Imprimer</button>
+      <button class="btn btn-sm btn-blue" onclick="showExportModal()"><i class="ti ti-map-pin"></i> Exporter carte</button>
+      <button class="btn btn-sm" onclick="duplicateCurrent()"><i class="ti ti-copy"></i> Dupliquer</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteCurrent()"><i class="ti ti-trash"></i> Supprimer</button>
+    </div>
+  </div>
+
+  <!-- Print header (hidden on screen) -->
+  <div id="print-header" style="display:none">
+    <div class="print-title" id="ph-title"></div>
+    <div class="print-meta" id="ph-meta"></div>
+  </div>
+
+  <div class="tab-bar no-print">
+    <button class="tab active" onclick="switchTab('apercu',this)"><i class="ti ti-layout-dashboard"></i> Aperçu</button>
+    <button class="tab" onclick="switchTab('itineraire',this)"><i class="ti ti-route"></i> Itinéraire</button>
+    <button class="tab" onclick="switchTab('vehicule',this)"><i class="ti ti-car"></i> Véhicule</button>
+    <button class="tab" onclick="switchTab('prix',this)"><i class="ti ti-receipt"></i> Prix</button>
+    <button class="tab" onclick="switchTab('infos',this)"><i class="ti ti-info-circle"></i> Infos utiles</button>
+    <button class="tab" onclick="switchTab('docs',this)"><i class="ti ti-file-text"></i> Documents</button>
+  </div>
+
+  <div class="tab-content">
+    <div class="section active" id="tab-apercu">
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-label">Jours</div><div class="metric-value" id="s-days">—</div></div>
+        <div class="metric"><div class="metric-label">Étapes</div><div class="metric-value" id="s-dest">—</div></div>
+        <div class="metric"><div class="metric-label">Activités</div><div class="metric-value" id="s-acts">—</div></div>
+        <div class="metric"><div class="metric-label">Budget</div><div class="metric-value" id="s-budget" style="font-size:16px">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-notes"></i> Résumé du voyage</div>
+        <textarea rows="5" placeholder="Description générale, points forts, conseils…" id="ap-summary" oninput="saveField('summary',this.value)"></textarea>
+      </div>
+    </div>
+
+    <div class="section" id="tab-itineraire">
+      <div id="days-list"></div>
+      <div class="add-row no-print" onclick="addDay()"><i class="ti ti-plus"></i> Ajouter une journée</div>
+    </div>
+
+    <div class="section" id="tab-vehicule">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-car"></i> Détails de la location</div>
+        <div class="grid-2">
+          <div><label class="fl">Type de véhicule</label><input type="text" id="v-type" placeholder="SUV, berline, moto…" oninput="saveVehicle('type',this.value)"></div>
+          <div><label class="fl">Loueur</label><input type="text" id="v-loueur" placeholder="Hertz, Avis, Budget…" oninput="saveVehicle('loueur',this.value)"></div>
+          <div><label class="fl">Référence réservation</label><input type="text" id="v-ref" placeholder="N° de réservation" oninput="saveVehicle('ref',this.value)"></div>
+          <div><label class="fl">Conducteur principal</label><input type="text" id="v-conducteur" placeholder="Nom complet" oninput="saveVehicle('conducteur',this.value)"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-route"></i> Trajet de la location</div>
+        <div id="vehicle-stops"></div>
+        <div class="add-row no-print" onclick="addVehicleStop()"><i class="ti ti-plus"></i> Ajouter une étape</div>
+      </div>
+    </div>
+
+    <div class="section" id="tab-prix">
+      <div class="card" style="margin-bottom:.75rem">
+        <div style="font-size:13px;color:var(--text2);margin-bottom:4px">Total estimé</div>
+        <div style="font-size:28px;font-weight:500" id="p-total">0 €</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--green)"><i class="ti ti-circle-check"></i> Ce qui est inclus</div>
+        <div id="inclus-list"></div>
+        <div class="add-row no-print" onclick="addPriceLine('inclus')"><i class="ti ti-plus"></i> Ajouter</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--red)"><i class="ti ti-circle-x"></i> Ce qui n'est pas inclus</div>
+        <div id="exclus-list"></div>
+        <div class="add-row no-print" onclick="addPriceLine('exclus')"><i class="ti ti-plus"></i> Ajouter</div>
+      </div>
+    </div>
+
+    <div class="section" id="tab-infos">
+      <div id="infos-list"></div>
+      <div class="add-row no-print" onclick="addInfoSection()"><i class="ti ti-plus"></i> Ajouter une rubrique</div>
+    </div>
+
+    <div class="section" id="tab-docs">
+      <div id="docs-list"></div>
+      <div class="add-row no-print" onclick="addDoc()"><i class="ti ti-plus"></i> Ajouter un document / lien</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPORT MODAL ===== -->
+<div class="modal-overlay" id="export-modal">
+  <div class="modal">
+    <h2><i class="ti ti-map-pin" style="color:var(--blue)"></i> Exporter pour carte interactive</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">
+      Cette export génère un fichier <strong>GeoJSON</strong> que tu peux importer directement dans <strong>Google My Maps</strong>, <strong>uMap</strong>, ou n'importe quel logiciel de carte.
+    </p>
+
+    <div style="background:var(--bg2);border-radius:var(--radius);padding:12px;margin-bottom:1rem">
+      <div style="font-size:12px;font-weight:500;margin-bottom:8px">Que veux-tu inclure dans la carte ?</div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;cursor:pointer">
+        <input type="checkbox" id="exp-etapes" checked> Étapes de l'itinéraire (villes)
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;cursor:pointer">
+        <input type="checkbox" id="exp-hotels" checked> Hébergements
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+        <input type="checkbox" id="exp-acts"> Activités
+      </label>
+    </div>
+
+    <div style="background:var(--blue-bg);border-radius:var(--radius);padding:12px;font-size:12px;color:var(--blue)">
+      <i class="ti ti-info-circle"></i> <strong>Important :</strong> pour que les points apparaissent sur la carte, il faut renseigner les coordonnées GPS (latitude/longitude) de chaque étape ci-dessous, ou laisser vide pour n'exporter que le nom (Google My Maps les géocode automatiquement).
+    </div>
+
+    <div style="margin-top:1rem" id="coords-editor"></div>
+
+    <div class="modal-footer">
+      <button class="btn" onclick="closeExportModal()">Annuler</button>
+      <button class="btn btn-blue" onclick="exportGeoJSON()"><i class="ti ti-download"></i> Télécharger GeoJSON</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+<div class="notif" id="notif"></div>
+
+<script>
+var DB=JSON.parse(localStorage.getItem('voyages-db')||'{"trips":[]}');
+var currentId=null,currentFilter='all';
+var DEFAULT_INFOS=[
+  {title:'Informations destination',icon:'ti-world'},
+  {title:'Drone et réglementations',icon:'ti-drone'},
+  {title:'Banques et argent',icon:'ti-building-bank'},
+  {title:'Transports sur place',icon:'ti-bus'},
+  {title:'Santé',icon:'ti-first-aid-kit'},
+  {title:'Sécurité',icon:'ti-shield-check'},
+  {title:'Cuisine locale',icon:'ti-tool-kitchen-2'},
+  {title:'Météo et climat',icon:'ti-cloud-sun'},
+  {title:'Conseils vestimentaires',icon:'ti-shirt'},
+  {title:'Formalités d\'entrée',icon:'ti-passport'},
+  {title:'Prises électriques',icon:'ti-plug'}
+];
+var BADGES=['badge-teal','badge-purple','badge-amber','badge-coral','badge-blue'];
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function save(){localStorage.setItem('voyages-db',JSON.stringify(DB))}
+function trip(){return DB.trips.find(t=>t.id===currentId)}
+function notify(msg){var n=document.getElementById('notif');n.textContent=msg;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2500)}
+
+/* ---- VIEWS ---- */
+function showLibrary(){
+  document.getElementById('view-library').style.display='';
+  document.getElementById('view-new').style.display='none';
+  document.getElementById('view-trip').style.display='none';
+  renderLibrary();
+}
+function showNew(){
+  document.getElementById('view-library').style.display='none';
+  document.getElementById('view-new').style.display='';
+  document.getElementById('view-trip').style.display='none';
+  ['new-dest','new-summary'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('new-days').value='';
+  document.getElementById('new-type').value='';
+}
+function createTrip(){
+  var dest=document.getElementById('new-dest').value.trim();
+  if(!dest){document.getElementById('new-dest').focus();return;}
+  var t={id:uid(),dest:dest,days:parseInt(document.getElementById('new-days').value)||0,type:document.getElementById('new-type').value,summary:document.getElementById('new-summary').value.trim(),itineraire:[],vehicle:{type:'',loueur:'',ref:'',conducteur:'',stops:[]},prix:{inclus:[],exclus:[]},infos:DEFAULT_INFOS.map(i=>({id:uid(),title:i.title,icon:i.icon,text:'',open:false})),docs:[],createdAt:Date.now()};
+  DB.trips.push(t);save();openTrip(t.id);
+}
+function openTrip(id){
+  currentId=id;
+  document.getElementById('view-library').style.display='none';
+  document.getElementById('view-new').style.display='none';
+  document.getElementById('view-trip').style.display='';
+  var t=trip();
+  document.getElementById('trip-title').textContent=t.dest;
+  document.getElementById('trip-meta').textContent=(t.days?t.days+' jours':'')+(t.type?' · '+t.type:'');
+  document.getElementById('ap-summary').value=t.summary||'';
+  document.getElementById('v-type').value=t.vehicle.type||'';
+  document.getElementById('v-loueur').value=t.vehicle.loueur||'';
+  document.getElementById('v-ref').value=t.vehicle.ref||'';
+  document.getElementById('v-conducteur').value=t.vehicle.conducteur||'';
+  document.querySelectorAll('.tab').forEach(tb=>tb.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab')[0].classList.add('active');
+  document.getElementById('tab-apercu').classList.add('active');
+  renderStats();renderDays();renderVehicleStops();renderPrice();renderInfos();renderDocs();
+}
+function renderLibrary(){
+  var grid=document.getElementById('trip-grid'),empty=document.getElementById('empty-state');
+  grid.innerHTML='';
+  var list=DB.trips.filter(t=>{
+    if(currentFilter==='court')return t.days>=1&&t.days<=4;
+    if(currentFilter==='moyen')return t.days>=5&&t.days<=10;
+    if(currentFilter==='long')return t.days>=11;
+    return true;
+  });
+  document.getElementById('lib-count').textContent=DB.trips.length+' itinéraire'+(DB.trips.length!==1?'s':'');
+  empty.style.display=list.length?'none':'block';
+  list.forEach((t,i)=>{
+    var acts=t.itineraire.reduce((s,d)=>s+(d.activities?d.activities.length:0),0);
+    var div=document.createElement('div');div.className='trip-card';
+    div.innerHTML=`<span class="badge ${BADGES[i%BADGES.length]}">${t.type||'Voyage'}</span>
+      <div class="trip-card-dest">${t.dest}</div>
+      <div class="trip-card-meta">${t.days?t.days+' jours · ':''}${t.itineraire.length} étape${t.itineraire.length!==1?'s':''} · ${acts} activité${acts!==1?'s':''}</div>
+      <div class="trip-card-actions">
+        <button class="btn btn-sm" onclick="openTrip('${t.id}')"><i class="ti ti-folder-open"></i> Ouvrir</button>
+        <button class="btn-icon" onclick="duplicateTrip('${t.id}')" title="Dupliquer"><i class="ti ti-copy"></i></button>
+        <button class="btn-icon" style="color:var(--red)" onclick="deleteTrip('${t.id}')" title="Supprimer"><i class="ti ti-trash"></i></button>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+function setFilter(f,el){currentFilter=f;document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderLibrary();}
+function deleteTrip(id){if(!confirm('Supprimer ce voyage ?'))return;DB.trips=DB.trips.filter(t=>t.id!==id);save();renderLibrary();}
+function deleteCurrent(){if(!confirm('Supprimer ce voyage ?'))return;DB.trips=DB.trips.filter(t=>t.id!==currentId);save();showLibrary();}
+function duplicateTrip(id){var src=DB.trips.find(t=>t.id===id);if(!src)return;var copy=JSON.parse(JSON.stringify(src));copy.id=uid();copy.dest='Copie — '+copy.dest;copy.createdAt=Date.now();DB.trips.push(copy);save();renderLibrary();notify('Voyage dupliqué !');}
+function duplicateCurrent(){duplicateTrip(currentId);showLibrary();}
+
+/* ---- FIELDS ---- */
+function saveField(f,v){var t=trip();if(t){t[f]=v;save();renderStats();}}
+function saveVehicle(f,v){var t=trip();if(t){t.vehicle[f]=v;save();}}
+function renderStats(){
+  var t=trip();if(!t)return;
+  document.getElementById('s-days').textContent=t.days||t.itineraire.length||'—';
+  var cities=new Set(t.itineraire.map(d=>d.city).filter(Boolean));
+  document.getElementById('s-dest').textContent=cities.size||t.itineraire.length||'—';
+  var acts=t.itineraire.reduce((s,d)=>s+(d.activities?d.activities.length:0),0);
+  document.getElementById('s-acts').textContent=acts||'—';
+  var total=t.prix.inclus.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+  document.getElementById('s-budget').textContent=total>0?total.toLocaleString('fr-FR')+' €':'—';
+}
+function switchTab(name,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');document.getElementById('tab-'+name).classList.add('active');
+}
+
+/* ---- ITINÉRAIRE ---- */
+function addDay(){
+  var t=trip();if(!t)return;
+  var d={id:uid(),num:t.itineraire.length+1,city:'',date:'',summary:'',hotel:'',hotelDesc:'',lat:'',lng:'',activities:[],open:true};
+  t.itineraire.push(d);save();renderDays();renderStats();
+}
+function renderDays(){var t=trip();if(!t)return;var c=document.getElementById('days-list');c.innerHTML='';t.itineraire.forEach(d=>c.appendChild(buildDayEl(d)));}
+function buildDayEl(d){
+  var wrap=document.createElement('div');wrap.className='day-block';wrap.id='day-'+d.id;
+  wrap.innerHTML=`<div class="day-head" onclick="toggleDay('${d.id}')">
+    <div class="day-num">J${d.num}</div>
+    <div style="flex:1;font-size:13px;font-weight:500">${d.city||'Journée '+d.num}</div>
+    <span style="font-size:11px;color:var(--text2);margin-right:6px">${d.date||''}</span>
+    <button class="btn-icon no-print" style="font-size:13px" onclick="event.stopPropagation();removeDay('${d.id}')"><i class="ti ti-trash"></i></button>
+    <i class="ti ${d.open?'ti-chevron-up':'ti-chevron-down'}" style="font-size:14px;color:var(--text2)"></i>
+  </div>
+  <div class="day-body" id="day-body-${d.id}" style="${d.open?'':'display:none'}">
+    <div class="grid-2" style="margin-bottom:8px">
+      <div><label class="fl">Ville / Étape</label><input type="text" value="${d.city}" placeholder="Ex : Reykjavik" oninput="updateDay('${d.id}','city',this.value)"></div>
+      <div><label class="fl">Date</label><input type="text" value="${d.date}" placeholder="Ex : lundi 14 juil." oninput="updateDay('${d.id}','date',this.value)"></div>
+      <div><label class="fl">Latitude GPS</label><input type="text" value="${d.lat||''}" placeholder="Ex : 64.1355" oninput="updateDay('${d.id}','lat',this.value)"></div>
+      <div><label class="fl">Longitude GPS</label><input type="text" value="${d.lng||''}" placeholder="Ex : -21.8954" oninput="updateDay('${d.id}','lng',this.value)"></div>
+      <div class="full"><label class="fl">Résumé de la journée</label><textarea rows="2" oninput="updateDay('${d.id}','summary',this.value)">${d.summary}</textarea></div>
+    </div>
+    <div class="sub-block">
+      <div class="sub-title"><i class="ti ti-bed"></i> Hébergement</div>
+      <input type="text" value="${d.hotel}" placeholder="Nom de l'hébergement" oninput="updateDay('${d.id}','hotel',this.value)" style="margin-bottom:6px">
+      <textarea rows="2" placeholder="Description, adresse, notes…" oninput="updateDay('${d.id}','hotelDesc',this.value)">${d.hotelDesc}</textarea>
+    </div>
+    <div id="acts-${d.id}">${(d.activities||[]).map(a=>actHTML(d.id,a)).join('')}</div>
+    <div class="add-row no-print" onclick="addActivity('${d.id}')"><i class="ti ti-plus"></i> Ajouter une activité</div>
+  </div>`;
+  return wrap;
+}
+function actHTML(dayId,a){
+  return `<div class="sub-block" id="act-${a.id}">
+    <div class="sub-title"><i class="ti ti-star"></i>
+      <input type="text" value="${a.name}" placeholder="Nom de l'activité" oninput="updateAct('${dayId}','${a.id}','name',this.value)" style="flex:1;border:none;background:transparent;padding:0;font-size:12px;font-weight:500;color:var(--text)">
+      <button class="btn-icon no-print" style="font-size:12px" onclick="removeAct('${dayId}','${a.id}')"><i class="ti ti-x"></i></button>
+    </div>
+    <textarea rows="2" placeholder="Description, durée, prix indicatif…" oninput="updateAct('${dayId}','${a.id}','desc',this.value)">${a.desc}</textarea>
+  </div>`;
+}
+function toggleDay(id){var t=trip();var d=t.itineraire.find(x=>x.id===id);if(!d)return;d.open=!d.open;save();var b=document.getElementById('day-body-'+id);if(b)b.style.display=d.open?'':'none';var ch=document.querySelector('#day-'+id+' .day-head .ti-chevron-up,#day-'+id+' .day-head .ti-chevron-down');if(ch)ch.className='ti '+(d.open?'ti-chevron-up':'ti-chevron-down');}
+function updateDay(id,f,v){var t=trip();var d=t.itineraire.find(x=>x.id===id);if(!d)return;d[f]=v;save();if(f==='city'){var h=document.querySelector('#day-'+id+' .day-head div:nth-child(2)');if(h)h.textContent=v||'Journée '+d.num;}if(f==='date'){var s=document.querySelector('#day-'+id+' .day-head span');if(s)s.textContent=v;}renderStats();}
+function removeDay(id){var t=trip();t.itineraire=t.itineraire.filter(d=>d.id!==id);t.itineraire.forEach((d,i)=>d.num=i+1);save();renderDays();renderStats();}
+function addActivity(dayId){var t=trip();var d=t.itineraire.find(x=>x.id===dayId);if(!d)return;var a={id:uid(),name:'',desc:''};d.activities.push(a);save();var c=document.getElementById('acts-'+dayId);if(c)c.insertAdjacentHTML('beforeend',actHTML(dayId,a));renderStats();}
+function updateAct(dayId,actId,f,v){var t=trip();var d=t.itineraire.find(x=>x.id===dayId);if(!d)return;var a=d.activities.find(x=>x.id===actId);if(a){a[f]=v;save();}}
+function removeAct(dayId,actId){var t=trip();var d=t.itineraire.find(x=>x.id===dayId);if(!d)return;d.activities=d.activities.filter(a=>a.id!==actId);save();var el=document.getElementById('act-'+actId);if(el)el.remove();renderStats();}
+
+/* ---- VÉHICULE ---- */
+function renderVehicleStops(){
+  var t=trip();if(!t)return;
+  var c=document.getElementById('vehicle-stops');c.innerHTML='';
+  (t.vehicle.stops||[]).forEach((s,i,arr)=>{
+    var color=i===0?'var(--green)':i===arr.length-1?'var(--red)':'var(--text2)';
+    c.insertAdjacentHTML('beforeend',`<div class="vt-row" id="vs-${s.id}">
+      <div class="vt-dot" style="background:${color}"></div>
+      <div style="flex:1"><label class="fl">${i===0?'Départ':i===arr.length-1?'Retour':'Étape'}</label>
+        <div style="display:flex;gap:6px;margin-bottom:4px">
+          <input type="text" value="${s.lieu||''}" placeholder="Lieu" oninput="updateStop('${s.id}','lieu',this.value)" style="flex:2">
+          <input type="text" value="${s.date||''}" placeholder="Date / Jour" oninput="updateStop('${s.id}','date',this.value)" style="flex:1">
+          <button class="btn-icon no-print" onclick="removeStop('${s.id}')"><i class="ti ti-x"></i></button>
+        </div>
+      </div></div>`);
+  });
+}
+function addVehicleStop(){var t=trip();if(!t.vehicle.stops)t.vehicle.stops=[];t.vehicle.stops.push({id:uid(),lieu:'',date:''});save();renderVehicleStops();}
+function updateStop(id,f,v){var t=trip();var s=(t.vehicle.stops||[]).find(x=>x.id===id);if(s){s[f]=v;save();}}
+function removeStop(id){var t=trip();t.vehicle.stops=(t.vehicle.stops||[]).filter(s=>s.id!==id);save();renderVehicleStops();}
+
+/* ---- PRIX ---- */
+function renderPrice(){var t=trip();if(!t)return;renderPriceList('inclus');renderPriceList('exclus');recalcTotal();}
+function renderPriceList(type){
+  var t=trip();var c=document.getElementById(type+'-list');c.innerHTML='';
+  (t.prix[type]||[]).forEach(p=>{
+    c.insertAdjacentHTML('beforeend',`<div class="price-row" id="pr-${p.id}">
+      <input type="text" value="${p.label||''}" placeholder="Description" oninput="updatePrice('${p.id}','label',this.value,'${type}')" style="flex:2">
+      <input type="text" value="${p.amount||''}" placeholder="Montant" oninput="updatePrice('${p.id}','amount',this.value,'${type}')" style="flex:1;text-align:right;max-width:100px">
+      <span style="font-size:13px;color:var(--text2)">€</span>
+      <button class="btn-icon no-print" onclick="removePriceLine('${p.id}','${type}')"><i class="ti ti-x"></i></button>
+    </div>`);
+  });
+}
+function addPriceLine(type){var t=trip();t.prix[type].push({id:uid(),label:'',amount:''});save();renderPriceList(type);}
+function updatePrice(id,f,v,type){var t=trip();var p=t.prix[type].find(x=>x.id===id);if(p){p[f]=v;save();}if(f==='amount')recalcTotal();}
+function removePriceLine(id,type){var t=trip();t.prix[type]=t.prix[type].filter(p=>p.id!==id);save();var el=document.getElementById('pr-'+id);if(el)el.remove();recalcTotal();}
+function recalcTotal(){var t=trip();if(!t)return;var total=t.prix.inclus.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);document.getElementById('p-total').textContent=total.toLocaleString('fr-FR')+' €';renderStats();}
+
+/* ---- INFOS ---- */
+function renderInfos(){
+  var t=trip();if(!t)return;
+  var c=document.getElementById('infos-list');c.innerHTML='';
+  t.infos.forEach(info=>{
+    var div=document.createElement('div');div.className='info-block';div.id='info-'+info.id;
+    div.innerHTML=`<div class="info-head" onclick="toggleInfo('${info.id}')">
+      <i class="ti ${info.icon}" style="font-size:15px"></i>
+      <input type="text" value="${info.title}" oninput="updateInfo('${info.id}','title',this.value)" onclick="event.stopPropagation()" style="flex:1;border:none;background:transparent;padding:0;font-size:13px;font-weight:500;color:var(--text)">
+      <button class="btn-icon no-print" style="font-size:12px" onclick="event.stopPropagation();removeInfo('${info.id}')"><i class="ti ti-trash"></i></button>
+      <i class="ti ${info.open?'ti-chevron-up':'ti-chevron-down'}" style="font-size:13px;color:var(--text2)"></i>
+    </div>
+    <div class="info-body ${info.open?'open':''}" id="info-body-${info.id}">
+      <textarea rows="5" placeholder="Informations pratiques…" oninput="updateInfo('${info.id}','text',this.value)">${info.text}</textarea>
+    </div>`;
+    c.appendChild(div);
+  });
+}
+function toggleInfo(id){var t=trip();var info=t.infos.find(x=>x.id===id);if(!info)return;info.open=!info.open;save();var b=document.getElementById('info-body-'+id);if(b)b.classList.toggle('open',info.open);var ch=document.querySelector('#info-'+id+' .info-head .ti-chevron-up,#info-'+id+' .info-head .ti-chevron-down');if(ch)ch.className='ti '+(info.open?'ti-chevron-up':'ti-chevron-down');}
+function updateInfo(id,f,v){var t=trip();var info=t.infos.find(x=>x.id===id);if(info){info[f]=v;save();}}
+function removeInfo(id){var t=trip();t.infos=t.infos.filter(x=>x.id!==id);save();var el=document.getElementById('info-'+id);if(el)el.remove();}
+function addInfoSection(){var title=prompt('Titre de la rubrique :');if(!title)return;var t=trip();var info={id:uid(),title:title,icon:'ti-file-info',text:'',open:true};t.infos.push(info);save();renderInfos();}
+
+/* ---- DOCS ---- */
+function renderDocs(){
+  var t=trip();if(!t)return;
+  var c=document.getElementById('docs-list');c.innerHTML='';
+  (t.docs||[]).forEach(d=>{
+    c.insertAdjacentHTML('beforeend',`<div class="doc-row" id="doc-${d.id}">
+      <i class="ti ti-file-text" style="font-size:16px;color:var(--text2)"></i>
+      <input type="text" value="${d.name||''}" placeholder="Nom du document" oninput="updateDoc('${d.id}','name',this.value)" style="flex:2">
+      <input type="text" value="${d.url||''}" placeholder="URL ou remarque" oninput="updateDoc('${d.id}','url',this.value)" style="flex:2">
+      <button class="btn-icon no-print" onclick="removeDoc('${d.id}')"><i class="ti ti-x"></i></button>
+    </div>`);
+  });
+}
+function addDoc(){var t=trip();if(!t.docs)t.docs=[];t.docs.push({id:uid(),name:'',url:''});save();renderDocs();}
+function updateDoc(id,f,v){var t=trip();var d=(t.docs||[]).find(x=>x.id===id);if(d){d[f]=v;save();}}
+function removeDoc(id){var t=trip();t.docs=(t.docs||[]).filter(x=>x.id!==id);save();var el=document.getElementById('doc-'+id);if(el)el.remove();}
+
+/* ---- EXPORT JSON ---- */
+function exportData(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='voyages-modeles-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(a.href);notify('Sauvegarde téléchargée !');
+}
+function importData(e){
+  var file=e.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      var data=JSON.parse(ev.target.result);
+      if(data.trips){
+        if(confirm('Fusionner avec tes voyages existants ? (Non = remplacer tout)')){
+          var ids=new Set(DB.trips.map(t=>t.id));
+          data.trips.forEach(t=>{if(!ids.has(t.id))DB.trips.push(t);});
+        }else{DB=data;}
+        save();showLibrary();notify('Données chargées !');
+      }
+    }catch(err){alert('Fichier invalide.');}
+  };
+  reader.readAsText(file);e.target.value='';
+}
+
+/* ---- PRINT ---- */
+function printTrip(){
+  var t=trip();if(!t)return;
+  // Show all sections and open all accordions for printing
+  document.querySelectorAll('.section').forEach(s=>s.classList.add('active'));
+  document.querySelectorAll('.day-body').forEach(b=>b.style.display='');
+  document.querySelectorAll('.info-body').forEach(b=>b.classList.add('open'));
+  document.getElementById('print-header').style.display='block';
+  document.getElementById('ph-title').textContent=t.dest+(t.days?' — '+t.days+' jours':'');
+  document.getElementById('ph-meta').textContent=(t.type||'')+(t.summary?' · '+t.summary:'');
+  window.print();
+  // Restore state after print dialog
+  setTimeout(()=>{
+    document.getElementById('print-header').style.display='none';
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    // Restore active tab
+    document.querySelectorAll('.tab.active')[0]&&document.querySelectorAll('.tab.active')[0].click();
+    t.itineraire.forEach(d=>{var b=document.getElementById('day-body-'+d.id);if(b)b.style.display=d.open?'':'none';});
+    t.infos.forEach(info=>{var b=document.getElementById('info-body-'+info.id);if(b)b.classList.toggle('open',info.open);});
+  },500);
+}
+
+/* ---- EXPORT GEOJSON ---- */
+function showExportModal(){
+  var t=trip();if(!t)return;
+  var editor=document.getElementById('coords-editor');
+  editor.innerHTML='';
+  if(t.itineraire.length===0){
+    editor.innerHTML='<p style="font-size:13px;color:var(--text2)">Aucune étape dans l\'itinéraire. Ajoute des journées d\'abord.</p>';
+  } else {
+    editor.innerHTML='<div style="font-size:12px;font-weight:500;color:var(--text2);margin-bottom:8px">Coordonnées GPS par étape (optionnel)</div>';
+    t.itineraire.forEach(d=>{
+      editor.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span style="font-size:12px;min-width:110px;color:var(--text)">${d.city||'Jour '+d.num}</span>
+        <input type="text" value="${d.lat||''}" placeholder="Lat" id="elat-${d.id}" style="flex:1;font-size:12px" oninput="updateDay('${d.id}','lat',this.value)">
+        <input type="text" value="${d.lng||''}" placeholder="Lng" id="elng-${d.id}" style="flex:1;font-size:12px" oninput="updateDay('${d.id}','lng',this.value)">
+        <a href="https://www.latlong.net/place/${encodeURIComponent(d.city||'')}" target="_blank" style="font-size:11px;color:var(--blue);white-space:nowrap" title="Chercher les coordonnées"><i class="ti ti-external-link"></i></a>
+      </div>`);
+    });
+  }
+  document.getElementById('export-modal').classList.add('open');
+}
+function closeExportModal(){document.getElementById('export-modal').classList.remove('open');}
+
+function exportGeoJSON(){
+  var t=trip();if(!t)return;
+  var inclEtapes=document.getElementById('exp-etapes').checked;
+  var inclHotels=document.getElementById('exp-hotels').checked;
+  var inclActs=document.getElementById('exp-acts').checked;
+  var features=[];
+  var colors={etape:'#1D9E75',hotel:'#378ADD',activite:'#D85A30'};
+
+  t.itineraire.forEach((d,i)=>{
+    var lat=parseFloat(d.lat),lng=parseFloat(d.lng);
+    var hasCoords=!isNaN(lat)&&!isNaN(lng);
+    if(inclEtapes){
+      features.push({type:'Feature',geometry:hasCoords?{type:'Point',coordinates:[lng,lat]}:null,properties:{name:'J'+d.num+' — '+(d.city||'Étape'),description:d.summary||'',jour:d.num,date:d.date,type:'etape','marker-color':colors.etape,'marker-symbol':'circle'}});
+    }
+    if(inclHotels&&d.hotel){
+      features.push({type:'Feature',geometry:hasCoords?{type:'Point',coordinates:[lng,lat]}:null,properties:{name:'🏨 '+d.hotel,description:d.hotelDesc||'',jour:d.num,type:'hotel','marker-color':colors.hotel,'marker-symbol':'lodging'}});
+    }
+    if(inclActs){
+      (d.activities||[]).forEach(a=>{
+        if(!a.name)return;
+        features.push({type:'Feature',geometry:hasCoords?{type:'Point',coordinates:[lng,lat]}:null,properties:{name:'⭐ '+a.name,description:a.desc||'',jour:d.num,type:'activite','marker-color':colors.activite,'marker-symbol':'star'}});
+      });
+    }
+  });
+
+  // Add route line if we have coords
+  var coords=t.itineraire.filter(d=>!isNaN(parseFloat(d.lat))&&!isNaN(parseFloat(d.lng))).map(d=>[parseFloat(d.lng),parseFloat(d.lat)]);
+  if(coords.length>=2){
+    features.unshift({type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{name:'Itinéraire — '+t.dest,stroke:'#1D9E75','stroke-width':3,'stroke-opacity':0.8}});
+  }
+
+  var geojson={type:'FeatureCollection',name:t.dest,features:features};
+  var blob=new Blob([JSON.stringify(geojson,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=t.dest.replace(/\s+/g,'-').toLowerCase()+'-carte.geojson';
+  a.click();URL.revokeObjectURL(a.href);
+  closeExportModal();
+  notify('GeoJSON exporté !');
+}
+
+renderLibrary();
+</script>
+</body>
+</html>
